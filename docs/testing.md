@@ -1,4 +1,4 @@
-# V4 testing and limitations
+# V5 testing and limitations
 
 ## Automated logic checks
 
@@ -38,3 +38,9 @@ Input: Workshop 10:00–14:00, Community Class 13:00–17:00, same room.
 - Some touch devices, browsers, large plans, and unusual polygon gestures were not exhaustively tested.
 
 For final submission, repeat the main live demo on the actual presentation computer.
+
+## V5 custom time range checks (December 17, 2026)
+
+The published V5 script compiled successfully and its pure window-controller functions were exercised with a simulated control state. Checked: default 06:00–22:00, custom 07:15–20:45 (27 half-hour cells), whole-day 00:00–24:00 (48 half-hour cells), rejection of end-before-start without corrupting state, reading V4 and V5 analysisWindow arrays, clipping conflict/occupied minute calculations, and handling a partial last cell when the chosen window is not a multiple of 30 minutes. GitHub Pages deployment for the initial V5 commit completed successfully.
+
+The custom-window tests above are unit-level checks, not an exhaustive visual/browser QA pass on all devices. Midnight-crossing activities remain unsupported.
