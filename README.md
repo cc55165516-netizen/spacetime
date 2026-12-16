@@ -17,10 +17,10 @@ SpaceTime connects **a single architectural floor plan** with the planned activi
 
 Floor plans show **where** rooms are, but activity schedules are often managed in spreadsheets. Connecting the two manually can hide scheduling conflicts and unused time. SpaceTime maps named activities to user-drawn room outlines on the plan, computes overlaps precisely, and explains conflicts visually.
 
-## Main features (V5)
+## Main features (V6)
 
 1. Upload a JPG or PNG floor plan, or use the bundled sample.
-2. Draw/edit irregular room shapes with polygon vertices.
+2. **Choose either of two mapping tools:** the pen tool for irregular polygons, or the **Two-point Rectangle** tool (click opposite corners to generate a four-vertex room, with a live preview). Existing mapped spaces do not block drawing new ones. In Edit mode, drag vertices on either shape.
 3. Name spaces, add activities, and enter start/end times.
 4. Inspect an interactive time slider; green means in use, gray idle, red schedule conflict.
 5. View a dedicated **activity-based timeline** with names, IDs, separate colors, and red hatched conflict intervals.
@@ -54,11 +54,17 @@ HTML / CSS / JavaScript in the browser; File API for images and JSON; SVG for po
 - [Testing and limitations](docs/testing.md)
 - [AI development / scope correction](docs/ai-development.md)
 
-## Custom analysis window (V5)
+## Custom analysis window (V5–V6)
 
 Use **Analysis Time Range** under the interactive floor plan to choose a start and end time. The defaults are 06:00 and 22:00, but they are **not fixed limits**. For an end of midnight, check **End at 24:00**; or click **Full day**. The app recomputes the slider, activity timeline, timetable cells (including partial final slots), utilization percentage, overlap warnings and PNG/CSV outputs. The selected range is saved in JSON and restored when a project reopens; older V4 JSON files also work.
 
 The range stays within one calendar day. A booking that crosses midnight is **not yet supported**.
+
+## Room mapping modes (V6)
+
+Under **03 / Interactive Floor Plan**, select **▭ 兩點矩形 (Two-point Rectangle)**. Click the first corner of the intended room, move the pointer to preview the outline, and click the opposite corner. A room will be created and selected automatically. Rename it and assign activities in the existing right-hand editor. Press **Esc**, **取消繪製**, or **↶ 上一步點** to discard an unfinished rectangle. Use **↖ 選取／編輯頂點** to adjust any of its four vertices afterwards. Because vertices can be independently edited, the result may become an irregular polygon after editing.
+
+The **✒ 鋼筆繪製** mode remains available for non-rectangular rooms. Both shapes are saved using the same project JSON geometry and take part in exactly the same utilization and conflict analysis.
 
 ## Limitations
 
@@ -71,4 +77,4 @@ The range stays within one calendar day. A booking that crosses midnight is **no
 
 ## Academic submission note
 
-This repository contains the published **V5 website and supporting source documentation**. The complete 28-slide Moodle report and locally saved earlier Git history are provided separately in the submission package. GitHub commits created during this upload do not retroactively replace the earlier local history.
+This repository contains the published **V6 website and supporting source documentation**. The complete 28-slide Moodle report and locally saved earlier Git history are provided separately in the submission package. GitHub commits created during this upload do not retroactively replace the earlier local history.
