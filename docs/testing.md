@@ -1,0 +1,40 @@
+# V4 testing and limitations
+
+## Automated logic checks
+
+Run `npm test` (or `node tests/test-core.js`) from the repository root. There are **15 assertions** in the test script, covering time parsing, invalid values, clipping to 06:00–22:00, unioned occupied minutes, pairwise overlap, boundary-touching events, three simultaneous activities, room status, and self-intersecting polygons.
+
+The core logic in `analysis-core.js` is extracted from the actual V4 HTML for isolated testing; the deployed `index.html` keeps the same logic inline for offline use.
+
+## Browser smoke-test evidence
+
+Previous local Chromium checks included:
+- Bundled sample loads and shows Workshop / Community Class and a 60-minute conflict.
+- Activity IDs and separate color bars are visible.
+- Changing timetable to 15-minute resolution yields 64 time bins over 16 hours.
+- PNG and CSV exports contain named activities, not only occupied/idle flags.
+- Complete JSON save/reopen restores the room schedule and embedded floor-plan image.
+- Changing Community Class start from 13:00 to 14:00 removes the conflict alert.
+- No JavaScript runtime exceptions occurred in the tested run.
+
+These are **local browser checks**, not verification of a live GitHub Pages deployment.
+
+## Core example
+
+Input: Workshop 10:00–14:00, Community Class 13:00–17:00, same room.
+
+- Pair overlap: 13:00–14:00 = **60 min**.
+- Unioned occupied time: 10:00–17:00 = **420 min**.
+- Utilization: 420 / 960 = **43.75%**.
+- When 13:00 becomes 14:00, overlap is **0 min**.
+
+## Known limitations
+
+- Single floor and single-day scheduling.
+- Fixed analysis window of 06:00–22:00, with a 30-minute inspection slider.
+- Polygon editing has straight segments only; no holes or curved handles.
+- Manually drawn zones do not infer actual room area, occupancy, or code compliance.
+- No automatic autosave or cloud database; users must export JSON.
+- Some touch devices, browsers, large plans, and unusual polygon gestures were not exhaustively tested.
+
+For final submission, repeat the main live demo on the actual presentation computer.
