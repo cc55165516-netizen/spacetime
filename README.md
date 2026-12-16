@@ -25,7 +25,7 @@ Floor plans show **where** rooms are, but activity schedules are often managed i
 4. Inspect an interactive time slider; green means in use, gray idle, red schedule conflict.
 5. View a dedicated **activity-based timeline** with names, IDs, separate colors, and red hatched conflict intervals.
 6. **Choose your own analysis start and end times** (minute precision), or select full-day **00:00–24:00**; room utilization, conflict summaries, activity lanes and exported charts follow this range. View a room-by-time timetable with 15 / 30 / 60-minute display intervals.
-7. Export activity-aware PNG and CSV; save and restore the complete JSON project with embedded plan image.
+7. Export activity-aware PNG and CSV. **PNG activity bars include their ID, activity name and start/end times when space permits**, matching the interactive Activity Timeline; shorter bars use abbreviated labels while the side labels and legend retain complete activity details. Save and restore the complete JSON project with embedded plan image.
 
 ## Try the demo in under one minute
 
