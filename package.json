@@ -1,0 +1,10 @@
+{
+  "name": "spacetime-time-conflict-analyzer",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Single-floor architectural activity schedule conflict analysis",
+  "scripts": {
+    "test": "node tests/test-core.js"
+  },
+  "license": "UNLICENSED"
+}
