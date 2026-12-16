@@ -41,7 +41,7 @@ Floor plans show **where** rooms are, but activity schedules are often managed i
 - **Processing:** strict time validation, interval union for occupied minutes, pairwise overlaps, per-minute overlap duration, timetable categorization.
 - **Output:** updated plan colors, activity timeline, exact conflict messages, utilization, CSV/PNG, portable JSON.
 
-Scheduled utilization is the union of occupied minutes divided by the fixed **06:00–22:00 (960 min)** analysis window. Overlapping bookings are *not* counted twice. Simultaneous activity in different rooms is not considered a conflict.
+Scheduled utilization is the union of occupied minutes divided by the **selected analysis window** (default 06:00–22:00; optionally 00:00–24:00 or any valid same-day interval). Overlapping bookings are *not* counted twice. Simultaneous activity in different rooms is not considered a conflict.
 
 ## Technology
 
