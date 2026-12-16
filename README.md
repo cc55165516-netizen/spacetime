@@ -17,14 +17,14 @@ SpaceTime connects **a single architectural floor plan** with the planned activi
 
 Floor plans show **where** rooms are, but activity schedules are often managed in spreadsheets. Connecting the two manually can hide scheduling conflicts and unused time. SpaceTime maps named activities to user-drawn room outlines on the plan, computes overlaps precisely, and explains conflicts visually.
 
-## Main features (V4)
+## Main features (V5)
 
 1. Upload a JPG or PNG floor plan, or use the bundled sample.
 2. Draw/edit irregular room shapes with polygon vertices.
 3. Name spaces, add activities, and enter start/end times.
 4. Inspect an interactive time slider; green means in use, gray idle, red schedule conflict.
 5. View a dedicated **activity-based timeline** with names, IDs, separate colors, and red hatched conflict intervals.
-6. View a room-by-time timetable with 15 / 30 / 60-minute display intervals.
+6. **Choose your own analysis start and end times** (minute precision), or select full-day **00:00–24:00**; room utilization, conflict summaries, activity lanes and exported charts follow this range. View a room-by-time timetable with 15 / 30 / 60-minute display intervals.
 7. Export activity-aware PNG and CSV; save and restore the complete JSON project with embedded plan image.
 
 ## Try the demo in under one minute
@@ -54,6 +54,12 @@ HTML / CSS / JavaScript in the browser; File API for images and JSON; SVG for po
 - [Testing and limitations](docs/testing.md)
 - [AI development / scope correction](docs/ai-development.md)
 
+## Custom analysis window (V5)
+
+Use **Analysis Time Range** under the interactive floor plan to choose a start and end time. The defaults are 06:00 and 22:00, but they are **not fixed limits**. For an end of midnight, check **End at 24:00**; or click **Full day**. The app recomputes the slider, activity timeline, timetable cells (including partial final slots), utilization percentage, overlap warnings and PNG/CSV outputs. The selected range is saved in JSON and restored when a project reopens; older V4 JSON files also work.
+
+The range stays within one calendar day. A booking that crosses midnight is **not yet supported**.
+
 ## Limitations
 
 - Only one floor and a single day's schedule.
@@ -65,4 +71,4 @@ HTML / CSS / JavaScript in the browser; File API for images and JSON; SVG for po
 
 ## Academic submission note
 
-This repository contains the published **V4 website and supporting source documentation**. The complete 28-slide Moodle report and locally saved earlier Git history are provided separately in the submission package. GitHub commits created during this upload do not retroactively replace the earlier local history.
+This repository contains the published **V5 website and supporting source documentation**. The complete 28-slide Moodle report and locally saved earlier Git history are provided separately in the submission package. GitHub commits created during this upload do not retroactively replace the earlier local history.
